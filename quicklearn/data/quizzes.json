@@ -1,0 +1,133 @@
+{
+  "mathematics": [
+    {
+      "id": "m-q1",
+      "question": "Solve the linear equation for x: 3x + 9 = 24",
+      "options": ["x = 3", "x = 5", "x = 7", "x = 9"],
+      "correct": 1,
+      "explanation": "Subtract 9 from both sides: 3x = 15. Then divide by 3: x = 5.",
+      "difficulty": "Easy"
+    },
+    {
+      "id": "m-q2",
+      "question": "According to the Pythagorean Theorem, what is the hypotenuse if the two legs are 6 cm and 8 cm?",
+      "options": ["9 cm", "10 cm", "12 cm", "14 cm"],
+      "correct": 1,
+      "explanation": "c² = 6² + 8² = 36 + 64 = 100. Taking the square root gives c = 10 cm.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "m-q3",
+      "question": "A jacket originally priced at $80 is on a 25% discount. What is the sale price?",
+      "options": ["$55", "$60", "$65", "$70"],
+      "correct": 1,
+      "explanation": "Discount = 25% of 80 = 0.25 × 80 = $20. Sale price = 80 - 20 = $60.",
+      "difficulty": "Easy"
+    },
+    {
+      "id": "m-q4",
+      "question": "What is the slope (m) of a line passing through (2, 3) and (6, 11)?",
+      "options": ["m = 1", "m = 2", "m = 3", "m = 4"],
+      "correct": 1,
+      "explanation": "Slope m = (y₂ - y₁) / (x₂ - x₁) = (11 - 3) / (6 - 2) = 8 / 4 = 2.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "m-q5",
+      "question": "If a circle has a radius of 7 cm, what is its approximate circumference? (Use π ≈ 22/7)",
+      "options": ["22 cm", "44 cm", "88 cm", "154 cm"],
+      "correct": 1,
+      "explanation": "Circumference = 2 × π × r = 2 × (22/7) × 7 = 44 cm.",
+      "difficulty": "Medium"
+    }
+  ],
+  "science": [
+    {
+      "id": "s-q1",
+      "question": "Which gas is primarily released as a by-product during plant photosynthesis?",
+      "options": ["Carbon Dioxide", "Nitrogen", "Oxygen", "Methane"],
+      "correct": 2,
+      "explanation": "Plants use CO₂ and water in the presence of sunlight to produce glucose and release Oxygen (O₂).",
+      "difficulty": "Easy"
+    },
+    {
+      "id": "s-q2",
+      "question": "Newton's Second Law of Motion is mathematically expressed as which formula?",
+      "options": ["E = mc²", "F = m · a", "P = V · I", "v = u + at"],
+      "correct": 1,
+      "explanation": "Newton's second law states that Force equals mass multiplied by acceleration (F = ma).",
+      "difficulty": "Easy"
+    },
+    {
+      "id": "s-q3",
+      "question": "Which subatomic particle carries a negative electrical charge in an atom?",
+      "options": ["Proton", "Neutron", "Electron", "Positron"],
+      "correct": 2,
+      "explanation": "Electrons carry a -1 negative electrical charge and orbit the nucleus.",
+      "difficulty": "Easy"
+    },
+    {
+      "id": "s-q4",
+      "question": "What green pigment inside plant cells is primarily responsible for capturing sunlight?",
+      "options": ["Carotenoid", "Chlorophyll", "Hemoglobin", "Melanin"],
+      "correct": 1,
+      "explanation": "Chlorophyll absorbs blue and red wavelengths of sunlight, reflecting green light.",
+      "difficulty": "Easy"
+    },
+    {
+      "id": "s-q5",
+      "question": "What is the acceleration due to gravity on the surface of the Earth approximately?",
+      "options": ["3.14 m/s²", "9.8 m/s²", "15.0 m/s²", "32.2 km/s²"],
+      "correct": 1,
+      "explanation": "Standard acceleration due to Earth's gravity (g) is approximately 9.8 m/s² (or 9.81 m/s²).",
+      "difficulty": "Medium"
+    }
+  ],
+  "english": [
+    {
+      "id": "e-q1",
+      "question": "Identify the adverb in this sentence: 'The diligent student quickly solved the challenging riddle.'",
+      "options": ["diligent", "quickly", "solved", "challenging"],
+      "correct": 1,
+      "explanation": "'Quickly' modifies the verb 'solved', describing how the action was performed.",
+      "difficulty": "Easy"
+    },
+    {
+      "id": "e-q2",
+      "question": "What does the idiom 'hit the books' mean?",
+      "options": ["Throw books away", "Study intensively", "Damage school property", "Write a new novel"],
+      "correct": 1,
+      "explanation": "'Hit the books' is a widely used idiom meaning to sit down and study hard.",
+      "difficulty": "Easy"
+    },
+    {
+      "id": "e-q3",
+      "question": "In the PEEL essay paragraph structure, what does the letter 'E' stand for?",
+      "options": ["Emotion and Ending", "Evidence and Explanation", "Energy and Effort", "Enthusiasm and English"],
+      "correct": 1,
+      "explanation": "PEEL stands for Point, Evidence, Explanation, and Link.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "e-q4",
+      "question": "Which word is a synonym for 'meticulous'?",
+      "options": ["Careless", "Thorough & Precise", "Aggressive", "Confused"],
+      "correct": 1,
+      "explanation": "'Meticulous' means showing great attention to detail; very careful and precise.",
+      "difficulty": "Medium"
+    },
+    {
+      "id": "e-q5",
+      "question": "Which of the following is a Compound Sentence?",
+      "options": [
+        "She likes to read books in the morning.",
+        "He studied hard, so he passed the exam with top marks.",
+        "Because it was raining heavily outside.",
+        "Running fast down the hill."
+      ],
+      "correct": 1,
+      "explanation": "A compound sentence contains at least two independent clauses joined by a coordinating conjunction (so).",
+      "difficulty": "Hard"
+    }
+  ]
+}

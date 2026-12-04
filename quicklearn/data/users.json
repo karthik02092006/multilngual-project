@@ -1,0 +1,101 @@
+[
+  {
+    "id": "usr-student-1",
+    "name": "Aryan Sharma",
+    "email": "student@quicklearn.com",
+    "role": "student",
+    "grade": "Grade 10",
+    "motherTongue": "hi",
+    "avatar": "🎓",
+    "salt": "d3eece9ccdae5ba1cf7250eb001cc0fa",
+    "passwordHash": "97dd6bb5e82bd1dc8fd1c07e887aaf0cc2c3b295b70122733294413c151312c848bb6da6f8e547b5b0ea749b9fed8a36ec9bcf22d5169bdde55342ed69a9488c"
+  },
+  {
+    "id": "usr-teacher-1",
+    "name": "Prof. Sarah Jenkins",
+    "email": "teacher@quicklearn.com",
+    "role": "teacher",
+    "department": "Science & Mathematics Dept.",
+    "motherTongue": "en",
+    "avatar": "👩‍🏫",
+    "salt": "0848de96a8c6edf5e0a4fe2e888f687f",
+    "passwordHash": "dbb10bb8bba3650c4f245fb1a7134dcfe9ba14710f7535a0ea041d0f09b06db56566627252200c3838ea3984f34b56967361103553fa1696247f499ac02d403f"
+  },
+  {
+    "id": "usr-27521a5d-3c20-40b8-a272-a176efa7364e",
+    "name": "hari",
+    "email": "sri@gmail.com",
+    "role": "student",
+    "motherTongue": "en",
+    "avatar": "🧑‍🎓",
+    "grade": "Secondary",
+    "salt": "1c79f0d859fbd2a3bede5f8f0104a269",
+    "passwordHash": "edc7c9aa864f33a0fa19b97726f9473eb0b25db138a36773dc0a9798633ef4b29cea99eb3e3b0db613b3baa56fe6181725cfce106d2188467ce5959a020d37cb"
+  },
+  {
+    "id": "usr-f773a5ca-fd76-4ce3-b190-6f96abe3f312",
+    "name": "sri",
+    "email": "sri@quicklearn.com",
+    "role": "student",
+    "motherTongue": "en",
+    "avatar": "🧑‍🎓",
+    "grade": "Secondary",
+    "salt": "b381e4358aaeea1dae2ce74038f1c7de",
+    "passwordHash": "e4b60c304de99c5077b07e71e5703fcdde0ff9f5474d7f13d8cd7506eeb296838002cc1a737928806eb333a7304ad8564d1f80936bada724888c992e13e4a712"
+  },
+  {
+    "id": "usr-390774c5-1acc-4cc5-a5ee-c38540069f23",
+    "name": "sri",
+    "email": "sri@student.com",
+    "role": "student",
+    "motherTongue": "en",
+    "avatar": "🎓",
+    "grade": "Grade 8",
+    "salt": "96046c4ce05357fef235a540f61b8cd9",
+    "passwordHash": "f4cc8522fa01346a708dd3c3e0ffb6587b600545bd9bc295d99084a6df14f5a8c33072b244725655e42f4a1a9d3eca4905fbecc713ce4c4d72b64500b64b1d8e"
+  },
+  {
+    "id": "usr-674f2c6f-eebc-4596-86e1-dda7b609de01",
+    "name": "sai",
+    "email": "sai@teacher.com",
+    "role": "teacher",
+    "motherTongue": "hi",
+    "avatar": "👩‍🏫",
+    "department": "Science & Mathematics Dept.",
+    "salt": "7c5dcee62c0fd6ed4a0f276f71a46c7a",
+    "passwordHash": "95fc2d89d68b13981e948049e979ec9ffd7d7c355b85ad3bf8fe48216b65cb31c5010abfc4170c4ca5f0c77cdd4a2e0a59611d4572064c879bc1551bc6172f3d"
+  },
+  {
+    "id": "usr-b89edfa1-73cf-4d1d-a3d2-f2f8e32c093f",
+    "name": "sri",
+    "email": "karthikdudekula008@gmail.com",
+    "role": "student",
+    "motherTongue": "hi",
+    "avatar": "🎓",
+    "grade": "Grade 10",
+    "salt": "45e7b33cf4a148e6e22795def0f9bc70",
+    "passwordHash": "998f035bae0ba02c104523760a42ba9935c4f02cb872177f5d59841e3f932376b0651d891e352c80e124d0699f77b16eea1a87be7a507bd9b140fd17ecb84c8f"
+  },
+  {
+    "id": "usr-d57fd5ee-694a-4579-bf11-a745f72d9248",
+    "name": "karthik",
+    "email": "karthik2006@gmail.com",
+    "role": "student",
+    "motherTongue": "hi",
+    "avatar": "🎓",
+    "grade": "Grade 10",
+    "salt": "860290e8d7a3c431ea69013b15d958b3",
+    "passwordHash": "c71b8124434d8be4fa3e1157a77ba8157a7ec90e5f0392d039dc8724cc59f57c51860799e2c84fd52193dab3b2715a846dbed1b0a814b4d029db29de6bf8904e"
+  },
+  {
+    "id": "usr-660f8cb6-d437-4e5f-89e7-ebec13ebf81b",
+    "name": "srilaxmi",
+    "email": "srilaxmi@gmail.com",
+    "role": "teacher",
+    "motherTongue": "hi",
+    "avatar": "👩‍🏫",
+    "department": "Science & Mathematics Dept.",
+    "salt": "369583ed09c34cda4e4ea291ae7bc254",
+    "passwordHash": "869275d5a91923218f5aedfac1747d7247cf33808e2480f73c5e1080aab32b3b7161467e58f3e9fea20767151b7a2d46ad2f40b36e0360eaed808db4254cc40a"
+  }
+]

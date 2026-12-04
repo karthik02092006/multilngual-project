@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portals & Authentication - Quick Learn</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Global Navbar Mount -->
+  <div id="navbar-mount"></div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      
+      <div class="auth-wrapper">
+        
+        <!-- Header -->
+        <div class="page-header" style="text-align: center; margin-bottom: 1.5rem;">
+          <h1 class="page-title" style="justify-content: center;">
+            <span>⚡</span> Quick Learn Portal Access
+          </h1>
+          <p class="page-desc" style="margin: 0 auto; max-width: 480px;">
+            Unified secure access for Students and Teachers. Select your portal to sign in or create a new account with backend verification.
+          </p>
+        </div>
+
+        <!-- Primary Dual-Portal Switcher -->
+        <div class="auth-portal-grid">
+          <div class="portal-switch-card active portal-student" id="cardPortalStudent" onclick="switchPortal('student')">
+            <span class="portal-switch-icon">🎓</span>
+            <span class="portal-switch-title">Student Portal</span>
+            <span class="portal-switch-badge">Lessons & Quizzes</span>
+          </div>
+
+          <div class="portal-switch-card portal-teacher" id="cardPortalTeacher" onclick="switchPortal('teacher')">
+            <span class="portal-switch-icon">👩‍🏫</span>
+            <span class="portal-switch-title">Teacher Portal</span>
+            <span class="portal-switch-badge">Analytics & Grades</span>
+          </div>
+        </div>
+
+        <!-- Main Auth Card -->
+        <div class="card" id="authMainCard" style="background: rgba(255, 255, 255, 0.95); box-shadow: var(--shadow-lg);">
+          
+          <!-- Secondary Mode Switch (Sign In vs Sign Up) -->
+          <div class="auth-submode-tabs">
+            <button type="button" class="auth-submode-tab active" id="tabModeLogin" onclick="switchSubMode('login')">
+              <span>🔑</span> <span>Sign In</span>
+            </button>
+            <button type="button" class="auth-submode-tab" id="tabModeSignup" onclick="switchSubMode('signup')">
+              <span>✨</span> <span>Create Account</span>
+            </button>
+          </div>
+
+          <!-- Dynamic Context Banner -->
+          <div class="portal-context-banner theme-student" id="portalContextBanner">
+            <span style="font-size: 1.35rem;" id="bannerIcon">🎓</span>
+            <div>
+              <strong id="bannerTitle">Student Portal Sign In</strong>
+              <div style="font-size: 0.775rem; opacity: 0.9;" id="bannerSub">
+                Access interactive lessons, practice quizzes, and your study progress.
+              </div>
+            </div>
+          </div>
+
+          <!-- Feedback Alert Box -->
+          <div id="authAlert" class="auth-alert" style="display: none;"></div>
+
+          <!-- Form -->
+          <form id="authForm" onsubmit="handleAuthSubmit(event)">
+            
+            <!-- Full Name (Only for Registration) -->
+            <div class="form-group" id="groupName" style="display: none;">
+              <label class="form-label" for="inputName">
+                <span>Full Name</span>
+                <small style="color: var(--text-muted); font-weight: normal;">Required</small>
+              </label>
+              <input type="text" id="inputName" class="form-input" placeholder="e.g. Aryan Sharma" minlength="2" maxlength="100">
+            </div>
+
+            <!-- Email Address -->
+            <div class="form-group">
+              <label class="form-label" for="inputEmail">
+                <span id="labelEmail">Student Email Address</span>
+                <small style="color: var(--text-muted); font-weight: normal;">Login ID</small>
+              </label>
+              <input type="email" id="inputEmail" class="form-input" placeholder="student@quicklearn.com" autocomplete="username" required>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+              <label class="form-label" for="inputPassword">
+                <span>Password</span>
+                <small id="passwordLabelHint" style="color: var(--text-muted); font-weight: normal;">Min 8 chars</small>
+              </label>
+              <div class="password-input-wrapper">
+                <input type="password" id="inputPassword" class="form-input" placeholder="Enter password (min. 8 characters)" autocomplete="current-password" minlength="8" maxlength="128" required>
+                <button type="button" class="password-toggle-btn" id="passwordToggleBtn" onclick="togglePasswordVisibility()" title="Show/Hide Password" aria-label="Toggle password visibility">
+                  👁️
+                </button>
+              </div>
+              <div class="password-helper-text" id="passwordHelper" style="display: none;">
+                Must be at least 8 characters. Stored securely using scrypt cryptographic hashing.
+              </div>
+            </div>
+
+            <!-- Student Grade Field (Only in Student Sign Up) -->
+            <div class="form-group" id="groupGrade" style="display: none;">
+              <label class="form-label" for="inputGrade">
+                <span>Academic Grade / Class</span>
+              </label>
+              <select id="inputGrade" class="form-select">
+                <option value="Grade 8">Grade 8</option>
+                <option value="Grade 9">Grade 9</option>
+                <option value="Grade 10" selected>Grade 10 (Secondary)</option>
+                <option value="Grade 11">Grade 11 (Senior Secondary)</option>
+                <option value="Grade 12">Grade 12 (Higher Secondary)</option>
+                <option value="College / University">College / University</option>
+              </select>
+            </div>
+
+            <!-- Teacher Department Field (Only in Teacher Sign Up) -->
+            <div class="form-group" id="groupDepartment" style="display: none;">
+              <label class="form-label" for="inputDepartment">
+                <span>Academic Department / Subject Area</span>
+              </label>
+              <select id="inputDepartment" class="form-select">
+                <option value="Science & Mathematics Dept." selected>🔬 Science & Mathematics Dept.</option>
+                <option value="English & Language Arts Dept.">📚 English & Language Arts Dept.</option>
+                <option value="STEM & Computer Science">💻 STEM & Computer Science</option>
+                <option value="Social Sciences & Humanities">🌍 Social Sciences & Humanities</option>
+                <option value="General Faculty">🏫 General Faculty</option>
+              </select>
+            </div>
+
+            <!-- Teacher Verification Code (Only in Teacher Sign Up) -->
+            <div class="form-group" id="groupTeacherKey" style="display: none;">
+              <label class="form-label" for="inputTeacherKey">
+                <span>Educator Verification Passkey</span>
+                <small style="color: var(--primary); font-weight: normal;">Default: TEACH-2026</small>
+              </label>
+              <input type="text" id="inputTeacherKey" class="form-input" value="TEACH-2026" placeholder="TEACH-2026">
+            </div>
+
+            <!-- Preferred Mother Tongue Selection (Sign Up) -->
+            <div class="form-group" id="groupMotherTongue" style="display: none;">
+              <label class="form-label" for="inputMotherTongue">
+                <span>Preferred Mother Tongue</span>
+                <small style="color: var(--text-muted); font-weight: normal;">10 Languages</small>
+              </label>
+              <select id="inputMotherTongue" class="form-select">
+                <option value="en">🇬🇧 English</option>
+                <option value="hi" selected>🇮🇳 Hindi (हिन्दी)</option>
+                <option value="bn">🇮🇳 Bengali (বাংলা)</option>
+                <option value="sat">🇮🇳 Santali (ᱥᱟᱱᱛᱟᱲᱤ)</option>
+                <option value="ta">🇮🇳 Tamil (தமிழ்)</option>
+                <option value="te">🇮🇳 Telugu (తెలుగు)</option>
+                <option value="mr">🇮🇳 Marathi (मराठी)</option>
+                <option value="es">🇪🇸 Spanish (Español)</option>
+                <option value="fr">🇫🇷 French (Français)</option>
+                <option value="de">🇩🇪 German (Deutsch)</option>
+              </select>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn-auth-student" style="margin-top: 1rem;" id="submitBtn">
+              <span id="submitBtnText">Sign In to Student Portal</span> <span>→</span>
+            </button>
+          </form>
+
+          <!-- Mode / Portal Quick-Switch Footer Links -->
+          <div class="auth-footer-links">
+            <div id="submodeFooterPrompt">
+              <span>Don't have a student account?</span>
+              <a href="javascript:void(0)" onclick="switchSubMode('signup')">Create one now</a>
+            </div>
+            <div style="margin-top: 0.65rem; font-size: 0.8rem;" id="portalCrossLink">
+              <span>Looking for educator tools?</span>
+              <a href="javascript:void(0)" onclick="switchPortal('teacher')">Switch to Teacher Portal →</a>
+            </div>
+          </div>
+
+          <!-- Quick Autofill Demo Credentials -->
+          <div class="demo-credentials-box">
+            <div class="demo-title">
+              <span>⚡</span> <span>One-Click Demo Credentials:</span>
+            </div>
+            
+            <button type="button" class="demo-quick-btn" onclick="fillDemoCredentials('student')">
+              <div>
+                <strong>🎓 Demo Student Portal</strong>
+                <div style="font-size: 0.75rem; color: var(--text-muted);">student@quicklearn.com • student123</div>
+              </div>
+              <span class="badge badge-primary">Auto Fill & Switch</span>
+            </button>
+
+            <button type="button" class="demo-quick-btn" onclick="fillDemoCredentials('teacher')">
+              <div>
+                <strong>👩‍🏫 Demo Teacher Portal</strong>
+                <div style="font-size: 0.75rem; color: var(--text-muted);">teacher@quicklearn.com • teacher123</div>
+              </div>
+              <span class="badge badge-warning">Auto Fill & Switch</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Global Footer Mount -->
+  <div id="footer-mount"></div>
+
+  <!-- Scripts -->
+  <script src="js/translations.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Authentication State Controller
+    let currentPortal = "student"; // "student" | "teacher"
+    let currentSubMode = "login";  // "login"   | "signup"
+
+    function clearAuthAlert() {
+      const alertBox = document.getElementById("authAlert");
+      alertBox.style.display = "none";
+      alertBox.className = "auth-alert";
+      alertBox.innerHTML = "";
+    }
+
+    function showAuthAlert(message, type = "error") {
+      const alertBox = document.getElementById("authAlert");
+      alertBox.className = `auth-alert ${type}`;
+      const icon = type === "error" ? "⚠️" : type === "success" ? "✅" : "ℹ️";
+      alertBox.innerHTML = `<span>${icon}</span> <div>${message}</div>`;
+      alertBox.style.display = "flex";
+    }
+
+    function togglePasswordVisibility() {
+      const passwordInput = document.getElementById("inputPassword");
+      const toggleBtn = document.getElementById("passwordToggleBtn");
+      if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        toggleBtn.textContent = "🙈";
+        toggleBtn.title = "Hide password";
+      } else {
+        passwordInput.type = "password";
+        toggleBtn.textContent = "👁️";
+        toggleBtn.title = "Show password";
+      }
+    }
+
+    function updateView() {
+      clearAuthAlert();
+
+      const isStudent = currentPortal === "student";
+      const isLogin = currentSubMode === "login";
+
+      // Update Portal Switch Cards
+      const cardStudent = document.getElementById("cardPortalStudent");
+      const cardTeacher = document.getElementById("cardPortalTeacher");
+      cardStudent.classList.toggle("active", isStudent);
+      cardTeacher.classList.toggle("active", !isStudent);
+
+      // Update Submode Tabs
+      const tabLogin = document.getElementById("tabModeLogin");
+      const tabSignup = document.getElementById("tabModeSignup");
+      tabLogin.classList.toggle("active", isLogin);
+      tabSignup.classList.toggle("active", !isLogin);
+
+      // Update Context Banner
+      const banner = document.getElementById("portalContextBanner");
+      const bannerIcon = document.getElementById("bannerIcon");
+      const bannerTitle = document.getElementById("bannerTitle");
+      const bannerSub = document.getElementById("bannerSub");
+
+      banner.className = `portal-context-banner theme-${currentPortal}`;
+      if (isStudent) {
+        bannerIcon.textContent = "🎓";
+        if (isLogin) {
+          bannerTitle.textContent = "Student Portal Sign In";
+          bannerSub.textContent = "Enter your student credentials to access lessons, quizzes, and scorecards.";
+        } else {
+          bannerTitle.textContent = "Create New Student Account";
+          bannerSub.textContent = "Join Quick Learn to study curriculum across 10 languages with smart assessments.";
+        }
+      } else {
+        bannerIcon.textContent = "👩‍🏫";
+        if (isLogin) {
+          bannerTitle.textContent = "Teacher & Faculty Portal Sign In";
+          bannerSub.textContent = "Enter your teacher credentials to monitor student assessment analytics and logs.";
+        } else {
+          bannerTitle.textContent = "Register Educator / Teacher Account";
+          bannerSub.textContent = "Create a faculty account to access class scorecards, KPI metrics, and announcements.";
+        }
+      }
+
+      // Fields Visibility
+      const groupName = document.getElementById("groupName");
+      const groupGrade = document.getElementById("groupGrade");
+      const groupDepartment = document.getElementById("groupDepartment");
+      const groupTeacherKey = document.getElementById("groupTeacherKey");
+      const groupMotherTongue = document.getElementById("groupMotherTongue");
+      const passwordHelper = document.getElementById("passwordHelper");
+      const labelEmail = document.getElementById("labelEmail");
+      const inputEmail = document.getElementById("inputEmail");
+      const inputPassword = document.getElementById("inputPassword");
+      const inputName = document.getElementById("inputName");
+
+      if (isLogin) {
+        groupName.style.display = "none";
+        inputName.required = false;
+        groupGrade.style.display = "none";
+        groupDepartment.style.display = "none";
+        groupTeacherKey.style.display = "none";
+        groupMotherTongue.style.display = "none";
+        passwordHelper.style.display = "none";
+
+        labelEmail.textContent = isStudent ? "Student Email Address" : "Teacher / Faculty Email";
+        inputEmail.placeholder = isStudent ? "student@quicklearn.com" : "teacher@quicklearn.com";
+        inputPassword.autocomplete = "current-password";
+      } else {
+        groupName.style.display = "block";
+        inputName.required = true;
+        inputName.placeholder = isStudent ? "e.g. Aryan Sharma" : "e.g. Prof. Sarah Jenkins";
+        groupGrade.style.display = isStudent ? "block" : "none";
+        groupDepartment.style.display = isStudent ? "none" : "block";
+        groupTeacherKey.style.display = isStudent ? "none" : "block";
+        groupMotherTongue.style.display = "block";
+        passwordHelper.style.display = "block";
+
+        labelEmail.textContent = isStudent ? "Student Email Address" : "Teacher / Faculty Email Address";
+        inputEmail.placeholder = isStudent ? "e.g. yourname@student.com" : "e.g. yourname@institution.edu";
+        inputPassword.autocomplete = "new-password";
+      }
+
+      // Submit Button Style & Text
+      const submitBtn = document.getElementById("submitBtn");
+      const submitBtnText = document.getElementById("submitBtnText");
+      submitBtn.className = isStudent ? "btn-auth-student" : "btn-auth-teacher";
+
+      if (isLogin) {
+        submitBtnText.textContent = isStudent ? "Sign In to Student Portal" : "Sign In to Teacher Portal";
+      } else {
+        submitBtnText.textContent = isStudent ? "Create Student Account" : "Register Teacher Account";
+      }
+
+      // Footer Links
+      const footerPrompt = document.getElementById("submodeFooterPrompt");
+      const crossLink = document.getElementById("portalCrossLink");
+
+      if (isLogin) {
+        footerPrompt.innerHTML = `<span>Don't have a ${isStudent ? 'student' : 'teacher'} account?</span> <a href="javascript:void(0)" onclick="switchSubMode('signup')">Create one now</a>`;
+      } else {
+        footerPrompt.innerHTML = `<span>Already registered as a ${isStudent ? 'student' : 'teacher'}?</span> <a href="javascript:void(0)" onclick="switchSubMode('login')">Sign in here</a>`;
+      }
+
+      if (isStudent) {
+        crossLink.innerHTML = `<span>Looking for educator tools?</span> <a href="javascript:void(0)" onclick="switchPortal('teacher')">Switch to Teacher Portal →</a>`;
+      } else {
+        crossLink.innerHTML = `<span>Looking for student courses?</span> <a href="javascript:void(0)" onclick="switchPortal('student')">Switch to Student Portal →</a>`;
+      }
+    }
+
+    function switchPortal(portal) {
+      if (currentPortal === portal) return;
+      currentPortal = portal;
+      updateView();
+    }
+
+    function switchSubMode(mode) {
+      if (currentSubMode === mode) return;
+      currentSubMode = mode;
+      updateView();
+    }
+
+    function fillDemoCredentials(role) {
+      currentPortal = role;
+      currentSubMode = "login";
+      updateView();
+
+      const emailInput = document.getElementById("inputEmail");
+      const passwordInput = document.getElementById("inputPassword");
+
+      if (role === "student") {
+        emailInput.value = "student@quicklearn.com";
+        passwordInput.value = "student123";
+      } else {
+        emailInput.value = "teacher@quicklearn.com";
+        passwordInput.value = "teacher123";
+      }
+
+      showAuthAlert(`Autofilled demo credentials for <strong>${role === 'teacher' ? 'Teacher' : 'Student'} Portal</strong>. Click "Sign In" below to continue.`, "info");
+      if (window.QuickLearnApp) {
+        window.QuickLearnApp.showToast(`Autofilled ${role === 'teacher' ? 'Teacher' : 'Student'} credentials`, "info");
+      }
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      clearAuthAlert();
+
+      const submitBtn = document.getElementById("submitBtn");
+      const submitBtnText = document.getElementById("submitBtnText");
+      const originalText = submitBtnText.textContent;
+
+      const email = document.getElementById("inputEmail").value.trim();
+      const password = document.getElementById("inputPassword").value;
+
+      submitBtn.disabled = true;
+      submitBtnText.textContent = currentSubMode === "login" ? "Verifying..." : "Creating Account...";
+
+      try {
+        if (currentSubMode === "signup") {
+          const name = document.getElementById("inputName").value.trim();
+          const motherTongue = document.getElementById("inputMotherTongue").value;
+
+          if (!name) {
+            showAuthAlert("Please provide your full name.", "error");
+            submitBtn.disabled = false;
+            submitBtnText.textContent = originalText;
+            return;
+          }
+
+          const extraData = {};
+          if (currentPortal === "student") {
+            extraData.grade = document.getElementById("inputGrade").value;
+          } else {
+            extraData.department = document.getElementById("inputDepartment").value;
+          }
+
+          const res = await window.QuickLearnAuth.register(name, email, password, motherTongue, currentPortal, extraData);
+          if (res.success) {
+            showAuthAlert(`Account successfully registered! Welcome, ${res.user.name}. Redirecting...`, "success");
+            if (window.QuickLearnApp) {
+              window.QuickLearnApp.showToast(`Welcome to Quick Learn, ${res.user.name}!`, "success");
+            }
+            setTimeout(() => {
+              window.location.href = res.user.role === "teacher" ? "teacher.html" : "lessons.html";
+            }, 800);
+          } else {
+            showAuthAlert(res.message || "Registration failed. Please check your details.", "error");
+            submitBtn.disabled = false;
+            submitBtnText.textContent = originalText;
+          }
+        } else {
+          // Sign In
+          const expectedRole = currentPortal;
+          const res = await window.QuickLearnAuth.login(email, password, expectedRole);
+          if (res.success) {
+            showAuthAlert(`Authentication successful! Welcome back, ${res.user.name}. Redirecting...`, "success");
+            if (window.QuickLearnApp) {
+              window.QuickLearnApp.showToast(`Welcome back, ${res.user.name}!`, "success");
+            }
+            setTimeout(() => {
+              window.location.href = res.user.role === "teacher" ? "teacher.html" : "lessons.html";
+            }, 750);
+          } else {
+            showAuthAlert(res.message || "Invalid credentials or unauthorized role.", "error");
+            submitBtn.disabled = false;
+            submitBtnText.textContent = originalText;
+          }
+        }
+      } catch (err) {
+        showAuthAlert(err.message || "A network or server error occurred.", "error");
+        submitBtn.disabled = false;
+        submitBtnText.textContent = originalText;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      // Check for URL query params (e.g. login.html?portal=teacher&mode=signup)
+      const urlParams = new URLSearchParams(window.location.search);
+      const queryPortal = urlParams.get("portal");
+      const queryMode = urlParams.get("mode");
+
+      if (queryPortal === "teacher" || queryPortal === "student") {
+        currentPortal = queryPortal;
+      }
+      if (queryMode === "signup" || queryMode === "register") {
+        currentSubMode = "signup";
+      }
+
+      updateView();
+
+      await window.QuickLearnAuth.ready;
+      const sessionError = window.QuickLearnAuth.getSessionError();
+      if (sessionError) {
+        showAuthAlert(`Could not verify existing session: ${sessionError.message}`, "info");
+      }
+    });
+  </script>
+</body>
+</html>
